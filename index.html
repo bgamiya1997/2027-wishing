@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>2027 සුබ නව වසරක් වේවා • ආශිර්වාදය සහ ලග්න පලාපල</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Abhaya Libre, Noto Sans Sinhala, Cinzel, Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@600;700;800&family=Cinzel:wght@600;700;900&family=Noto+Sans+Sinhala:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sinhala: ['"Noto Sans Sinhala"', 'sans-serif'],
+                        heading: ['"Abhaya Libre"', '"Noto Sans Sinhala"', 'serif'],
+                        cinzel: ['"Cinzel"', '"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        obsidian: '#04060d',
+                        midnight: '#0b1021',
+                        champagne: {
+                            light: '#f7e7ce',
+                            DEFAULT: '#d4af37',
+                            deep: '#aa7c11',
+                            rose: '#e6b7a9'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --gold-1: #f7e7ce;
+            --gold-2: #d4af37;
+            --gold-3: #aa7c11;
+            --glass-bg: rgba(11, 16, 33, 0.62);
+            --glass-border: rgba(212, 175, 55, 0.24);
+            --specular: rgba(247, 231, 206, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            background: radial-gradient(circle at 50% -10%, #141d3a 0%, #0b1021 42%, #04060d 100%);
+            color: #f4f1ea;
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Nebula Orbs */
+        .nebula-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(110px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.35;
+            animation: driftOrb 16s ease-in-out infinite alternate;
+        }
+        .orb-1 {
+            width: 42vw;
+            height: 42vw;
+            max-width: 520px;
+            max-height: 520px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.26), transparent 70%);
+            top: -10%;
+            left: -8%;
+        }
+        .orb-2 {
+            width: 48vw;
+            height: 48vw;
+            max-width: 580px;
+            max-height: 580px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.22), transparent 70%);
+            bottom: -14%;
+            right: -10%;
+            animation-delay: -6s;
+        }
+        .orb-3 {
+            width: 30vw;
+            height: 30vw;
+            max-width: 360px;
+            max-height: 360px;
+            background: radial-gradient(circle, rgba(230, 183, 169, 0.16), transparent 70%);
+            top: 40%;
+            right: 12%;
+            animation-delay: -11s;
+        }
+        @keyframes driftOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(35px, -25px) scale(1.08); }
+        }
+
+        /* Full-Screen Canvas for Fireworks & Stardust */
+        #fx-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Subtle Constellation Grid Overlay */
+        .celestial-grid {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background-image:
+                radial-gradient(1px 1px at 15% 20%, rgba(247,231,206,0.45), transparent),
+                radial-gradient(1.5px 1.5px at 78% 15%, rgba(212,175,55,0.4), transparent),
+                radial-gradient(1px 1px at 45% 65%, rgba(255,255,255,0.35), transparent),
+                radial-gradient(1.5px 1.5px at 88% 72%, rgba(230,183,169,0.38), transparent),
+                radial-gradient(1px 1px at 22% 85%, rgba(212,175,55,0.35), transparent);
+            background-size: 320px 320px;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        /* Ultra-Refined Glassmorphism Card */
+        .luxury-glass {
+            background: linear-gradient(145deg, rgba(16, 23, 46, 0.68), rgba(7, 10, 22, 0.80));
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow:
+                0 20px 55px rgba(0, 0, 0, 0.55),
+                inset 0 1px 0 var(--specular),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+        }
+
+        /* Brushed Champagne Gold Text */
+        .champagne-text {
+            background: linear-gradient(135deg, #fffaf0 0%, #f7e7ce 25%, #d4af37 60%, #aa7c11 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 2px 16px rgba(212, 175, 55, 0.28));
+        }
+
+        /* Majestic 2027 Display Numeral */
+        .display-2027 {
+            font-family: 'Cinzel', 'Playfair Display', serif;
+            background: linear-gradient(180deg, #fffdf8 0%, #f7e7ce 30%, #d4af37 68%, #8f650b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 0.12em;
+            filter: drop-shadow(0 0 36px rgba(212, 175, 55, 0.42));
+            animation: floatGentle 5s ease-in-out infinite;
+        }
+        @keyframes floatGentle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-7px); }
+        }
+
+        /* Divider Ornament */
+        .gold-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            max-width: 280px;
+            margin: 0 auto;
+        }
+        .gold-divider::before,
+        .gold-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.65), transparent);
+        }
+
+        /* Primary Champagne Shimmer Button */
+        .btn-champagne {
+            background: linear-gradient(135deg, #f7e7ce 0%, #d4af37 48%, #aa7c11 100%);
+            color: #0b0d14;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            box-shadow:
+                0 10px 30px rgba(212, 175, 55, 0.30),
+                inset 0 1px 1px rgba(255, 255, 255, 0.75);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+        }
+        .btn-champagne::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -80%;
+            width: 55%;
+            height: 200%;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.58), transparent);
+            transform: rotate(24deg);
+            animation: shimmerSweep 3.8s infinite;
+        }
+        .btn-champagne:hover, .btn-champagne:active {
+            transform: translateY(-2px) scale(1.025);
+            box-shadow: 0 14px 40px rgba(212, 175, 55, 0.50);
+        }
+        @keyframes shimmerSweep {
+            0% { left: -80%; }
+            45%, 100% { left: 140%; }
+        }
+
+        /* Entry Gate Pulse */
+        .pulse-gold {
+            animation: pulseGold 2.6s infinite;
+        }
+        @keyframes pulseGold {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55); }
+            70% { box-shadow: 0 0 0 22px rgba(212, 175, 55, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+
+        /* Signature Luxury Badge ("Wishing by Amith") */
+        .signature-badge {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(11, 16, 33, 0.72));
+            border: 1px solid rgba(212, 175, 55, 0.42);
+            box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35), 0 0 18px rgba(212, 175, 55, 0.14);
+        }
+
+        /* Floating Music Visualizer Bars */
+        .viz-bars {
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 2.5px;
+            height: 14px;
+        }
+        .viz-bars span {
+            width: 2.5px;
+            border-radius: 999px;
+            background: linear-gradient(to top, #aa7c11, #f7e7ce);
+            animation: vizBounce 0.9s ease-in-out infinite;
+        }
+        .viz-bars span:nth-child(1) { height: 6px; animation-delay: 0.0s; }
+        .viz-bars span:nth-child(2) { height: 13px; animation-delay: 0.2s; }
+        .viz-bars span:nth-child(3) { height: 9px; animation-delay: 0.4s; }
+        .viz-bars span:nth-child(4) { height: 12px; animation-delay: 0.15s; }
+        .viz-bars.paused span {
+            animation: none;
+            height: 3.5px !important;
+            opacity: 0.45;
+        }
+        @keyframes vizBounce {
+            0%, 100% { transform: scaleY(0.35); }
+            50% { transform: scaleY(1); }
+        }
+
+        /* View Switching & Layering (Strictly Above Fireworks Canvas) */
+        .view-section {
+            position: relative;
+            z-index: 10;
+            display: none;
+            min-height: 100vh;
+            min-height: 100dvh;
+            width: 100%;
+            opacity: 0;
+            transform: translateY(18px) scale(0.985);
+            transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .view-section.active {
+            display: flex;
+        }
+        .view-section.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Entry Curtain */
+        #entry-curtain {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: radial-gradient(circle at 50% 40%, #141c38 0%, #070a15 65%, #03040a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.85s ease, visibility 0.85s ease;
+        }
+        #entry-curtain.closed {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* Zodiac Card Parallax & Specular Glow */
+        .zodiac-tile {
+            background: linear-gradient(155deg, rgba(19, 27, 52, 0.72), rgba(7, 10, 22, 0.88));
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(247, 231, 206, 0.08);
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .zodiac-tile::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.16), transparent 62%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .zodiac-tile:hover, .zodiac-tile:active {
+            transform: translateY(-6px) scale(1.025);
+            border-color: rgba(212, 175, 55, 0.75);
+            box-shadow: 0 20px 38px rgba(0, 0, 0, 0.58), 0 0 24px rgba(212, 175, 55, 0.22);
+        }
+        .zodiac-tile:hover::before {
+            opacity: 1;
+        }
+        .zodiac-svg {
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+        }
+        .zodiac-tile:hover .zodiac-svg {
+            transform: scale(1.12);
+            filter: drop-shadow(0 0 12px rgba(247, 231, 206, 0.45));
+        }
+
+        /* Animated Cosmic Meters */
+        .meter-fill {
+            width: 0%;
+            transition: width 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Toast Notification */
+        #toast {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%) translateY(90px);
+            opacity: 0;
+            z-index: 200;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+            white-space: nowrap;
+        }
+        #toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="selection:bg-champagne selection:text-obsidian">
+
+    <!-- Background Layers -->
+    <div class="nebula-orb orb-1"></div>
+    <div class="nebula-orb orb-2"></div>
+    <div class="nebula-orb orb-3"></div>
+    <div class="celestial-grid"></div>
+    <canvas id="fx-canvas"></canvas>
+
+    <!-- Floating Music Control Pill (Top Right) -->
+    <div id="top-controls" class="fixed top-4 right-4 z-50 opacity-0 transition-opacity duration-700 flex items-center gap-2">
+        <button id="audio-toggle-btn" title="සංගීතය සක්‍රීය / අක්‍රීය කරන්න"
+            class="luxury-glass px-3.5 py-2.5 rounded-full flex items-center gap-2.5 text-champagne-light hover:border-champagne transition active:scale-95 cursor-pointer border border-champagne/30">
+            <div id="music-viz" class="viz-bars" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+            </div>
+            <span id="music-label" class="text-[11px] font-cinzel tracking-widest uppercase">ON</span>
+        </button>
+    </div>
+
+    <!-- Discreet Admin Trigger (Bottom Right subtle lock icon) -->
+    <button id="secret-admin-btn" aria-label="Admin Panel"
+        class="fixed bottom-3 right-3 z-40 w-8 h-8 rounded-full flex items-center justify-center text-champagne-light/15 hover:text-champagne/80 transition duration-300 cursor-pointer">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+    </button>
+
+    <!-- ==================== CURATED WELCOME CURTAIN (Entry Gate) ==================== -->
+    <div id="entry-curtain" class="px-5 text-center">
+        <div class="luxury-glass rounded-[2rem] max-w-md w-full p-8 sm:p-11 border border-champagne/30 relative overflow-hidden">
+            <div class="absolute -top-16 left-1/2 -translate-x-1/2 w-56 h-32 bg-champagne/15 blur-3xl pointer-events-none"></div>
+
+            <!-- Small Celestial Emblem -->
+            <div class="flex justify-center mb-5">
+                <svg class="w-12 h-12 text-champagne-light drop-shadow-[0_0_14px_rgba(212,175,55,0.5)]" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <circle cx="32" cy="32" r="24" stroke-dasharray="3 4" opacity="0.6" />
+                    <path d="M32 8 L35.5 28.5 L56 32 L35.5 35.5 L32 56 L28.5 35.5 L8 32 L28.5 28.5 Z" fill="rgba(212,175,55,0.18)" />
+                    <circle cx="32" cy="32" r="3" fill="#f7e7ce" />
+                </svg>
+            </div>
+
+            <p class="font-cinzel text-[11px] tracking-[0.28em] uppercase text-champagne-light/80 mb-3">A Celestial Greeting</p>
+
+            <h1 class="display-2027 text-6xl sm:text-7xl font-black leading-none mb-4">2027</h1>
+
+            <div class="gold-divider mb-5">
+                <span class="w-1.5 h-1.5 rotate-45 bg-champagne"></span>
+            </div>
+
+            <p id="curtain-salutation" class="font-heading text-2xl sm:text-[26px] font-bold champagne-text mb-2 leading-snug">
+                ආදරණීය ඔබ වෙත,
+            </p>
+            <p class="text-slate-300/90 text-sm sm:text-[15px] leading-relaxed mb-8 font-light">
+                උදා වූ නව වසරේ සුබ ආශිර්වාදය සහ ඔබේ ලග්නයට අදාළ 2027 පලාපල විවෘත කර බලන්න.
+            </p>
+
+            <button id="enter-btn" class="btn-champagne pulse-gold w-full py-4 px-6 rounded-full text-[15px] sm:text-base cursor-pointer">
+                ආරම්භ කරන්න • සුබ නව වසරක් වේවා
+            </button>
+
+            <div class="mt-6 flex flex-col items-center gap-1.5">
+                <div class="signature-badge px-4 py-1.5 rounded-full inline-flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+                    <span class="sender-brand-en font-cinzel text-[11px] tracking-[0.22em] uppercase champagne-text font-bold">Wishing by Amith</span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+                </div>
+                <p class="text-[11px] text-slate-400/90">ඔබ වෙනුවෙන්ම සුබ පතන්නේ: <span class="sender-brand-si text-champagne-light font-medium">අමිත්</span></p>
+            </div>
+                <p class="text-[11px] text-slate-400/90">ඔබ වෙනුවෙන්ම සුබ පතන්නේ: <span class="text-champagne-light font-medium">අමිත්</span></p>
+            </div>
+
+            <p class="text-[10px] text-slate-500 mt-4 tracking-wide">
+                උත්කෘෂ්ට අත්දැකීමක් සඳහා ශබ්දය සක්‍රීය කර ගන්න
+            </p>
+        </div>
+    </div>
+
+    <!-- ==================== VIEW 1: GRAND 2027 OPENING & GREETING ==================== -->
+    <section id="view-home" class="view-section flex-col items-center justify-center px-5 py-16 text-center">
+        <div class="max-w-2xl w-full flex flex-col items-center">
+            <!-- Personalized Salutation Badge -->
+            <div class="luxury-glass px-6 py-2 rounded-full border border-champagne/35 mb-3 inline-flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+                <span id="home-salutation" class="font-heading text-lg sm:text-xl font-semibold text-champagne-light tracking-wide">
+                    ආදරණීය ඔබ වෙත,
+                </span>
+                <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+            </div>
+
+            <!-- Signature Branding Pill -->
+            <div class="signature-badge px-4 py-1 rounded-full inline-flex items-center gap-2 mb-5">
+                <span class="sender-brand-en font-cinzel text-[10px] sm:text-[11px] tracking-[0.24em] uppercase champagne-text font-bold">Wishing by Amith</span>
+                <span class="text-champagne/40">•</span>
+                <span class="text-[11px] text-champagne-light/90">සුබ පතන්නේ <span class="sender-brand-si">අමිත්</span></span>
+            </div>
+
+            <!-- Secret 5-tap target on 2027 Display Numeral -->
+            <div id="logo-2027" class="select-none cursor-pointer mb-2" title="2027">
+                <h1 class="display-2027 text-7xl sm:text-8xl md:text-9xl font-black leading-none">
+                    2027
+                </h1>
+            </div>
+
+            <h2 class="font-heading text-3xl sm:text-5xl font-bold champagne-text leading-tight mt-1 mb-5">
+                සුබ නව වසරක් වේවා!
+            </h2>
+
+            <div class="gold-divider mb-7">
+                <span class="w-2 h-2 rotate-45 border border-champagne bg-obsidian"></span>
+            </div>
+
+            <!-- Poetic Blessing Card -->
+            <div class="luxury-glass rounded-3xl p-6 sm:p-9 w-full mb-9 border border-champagne/25 relative overflow-hidden">
+                <div class="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-champagne/60 to-transparent"></div>
+
+                <!-- Optional Personal Note from Admin -->
+                <p id="home-personal-msg" class="hidden text-champagne-light font-heading text-lg sm:text-xl italic mb-5 pb-4 border-b border-champagne/20"></p>
+
+                <p class="text-slate-100/95 text-[15px] sm:text-lg leading-[1.9] font-normal">
+                    ගෙවී ගිය වසරේ සියලු දුක් දොම්නස් සහ අභියෝග මැකී ගොස්, උදා වූ මේ
+                    <span class="text-champagne-light font-semibold">2027 නව වසර</span>
+                    ඔබේත්, ඔබේ ආදරණීයන්ගේත් ජීවිතවලට
+                    <span class="text-champagne-light font-semibold">නිරෝගී සුවය, සාමය, සෞභාග්‍යය සහ අප්‍රමාණ සතුට</span>
+                    රැගෙන එන ආශිර්වාදනීය වසරක් වේවා!
+                </p>
+
+                <p class="text-champagne-light/85 text-sm sm:text-base mt-5 leading-relaxed font-light">
+                    ඔබ හදවතින්ම පතන සියලු යහපත් ප්‍රාර්ථනා සාර්ථක වන, සෑම පියවරක්ම ආලෝකවත් වන උතුම් නව වසරක් වේවායි හදපිරි සුබ පැතුම් එක් කරමු.
+                </p>
+            </div>
+
+            <!-- Primary CTA to View 2 -->
+            <button id="to-zodiac-btn" class="btn-champagne py-4 px-9 rounded-full text-base sm:text-lg inline-flex items-center gap-3 cursor-pointer">
+                <span>ඔබේ 2027 ලග්න පලාපල බලන්න</span>
+                <span aria-hidden="true">→</span>
+            </button>
+
+            <button class="open-share-modal-btn mt-4 luxury-glass py-3 px-7 rounded-full border border-champagne/50 text-champagne-light hover:border-champagne hover:shadow-[0_0_24px_rgba(212,175,55,0.28)] transition inline-flex items-center gap-2.5 text-sm sm:text-[15px] cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-champagne" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                </svg>
+                <span>යාලුවන් සමඟ බෙදාගන්න</span>
+            </button>
+
+            <button id="replay-fireworks-btn" class="mt-5 text-xs sm:text-sm text-champagne-light/70 hover:text-champagne-light transition inline-flex items-center gap-2 cursor-pointer">
+
+    <!-- ==================== VIEW 2: 12-ZODIAC CELESTIAL GALLERY ==================== -->
+    <section id="view-zodiac" class="view-section flex-col items-center justify-start px-4 sm:px-6 py-10 sm:py-14">
+        <div class="max-w-5xl w-full flex flex-col items-center">
+            <!-- Top Nav Bar -->
+            <div class="w-full flex items-center justify-between mb-8">
+                <button id="zodiac-back-home" class="luxury-glass px-4 py-2.5 rounded-full text-sm text-champagne-light hover:border-champagne transition inline-flex items-center gap-2 cursor-pointer">
+                    <span>←</span>
+                    <span>මුල් පිටුවට</span>
+                </button>
+                <span class="font-cinzel text-xs sm:text-sm tracking-[0.22em] text-champagne-light/80 uppercase">2027 • ලග්න පෙට්ටිය</span>
+            </div>
+
+            <!-- Section Heading -->
+            <div class="text-center max-w-2xl mb-9">
+                <h2 class="font-heading text-3xl sm:text-5xl font-bold champagne-text mb-3">
+                    ඔබේ ලග්නය තෝරන්න
+                </h2>
+                <p class="text-slate-300/90 text-sm sm:text-base leading-relaxed font-light">
+                    2027 වසර ඔබ වෙනුවෙන් රැගෙන එන සුබවාදී ආශිර්වාදය සහ ජීවිත මඟපෙන්වීම දැනගැනීමට ඔබේ ලග්නය මත ක්ලික් කරන්න.
+                </p>
+                <div class="gold-divider mt-5">
+                    <span class="w-1.5 h-1.5 rotate-45 bg-champagne"></span>
+                </div>
+            </div>
+
+            <!-- 12 Zodiac Cards Grid -->
+            <div id="zodiac-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5 w-full pb-10">
+                <!-- Populated dynamically with custom gold SVG emblems -->
+            </div>
+
+            <!-- Zodiac View Footer Branding & Share -->
+            <div class="w-full flex flex-col items-center gap-4 pb-12 pt-4 border-t border-champagne/15 text-center">
+                <button class="open-share-modal-btn luxury-glass py-2.5 px-6 rounded-full border border-champagne/45 text-champagne-light hover:border-champagne transition inline-flex items-center gap-2 text-xs sm:text-sm cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-champagne" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                    </svg>
+                    <span>යාලුවන් සමඟ බෙදාගන්න</span>
+                </button>
+                <div>
+                    <p class="sender-brand-en font-cinzel text-[11px] tracking-[0.26em] uppercase champagne-text font-bold">Wishing by Amith</p>
+                    <p class="text-[11px] text-slate-400 mt-1">ඔබ වෙනුවෙන්ම සුබ පතන්නේ: <span class="sender-brand-si text-champagne-light font-medium">අමිත්</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== VIEW 3: DEDICATED LUXURY PREDICTION PAGE ==================== -->
+    <section id="view-prediction" class="view-section flex-col items-center justify-center px-4 sm:px-6 py-10 sm:py-14">
+        <div class="max-w-3xl w-full">
+            <!-- Top Nav -->
+            <div class="flex items-center justify-between mb-6">
+                <button id="pred-back-zodiac" class="luxury-glass px-4 py-2.5 rounded-full text-sm text-champagne-light hover:border-champagne transition inline-flex items-center gap-2 cursor-pointer">
+                    <span>←</span>
+                    <span>ලග්න පෙට්ටියට</span>
+                </button>
+                <span class="font-cinzel text-[11px] sm:text-xs tracking-[0.22em] text-champagne-light/75 uppercase">Celestial Scroll • 2027</span>
+            </div>
+
+            <!-- Royal Horoscopic Card -->
+            <article class="luxury-glass rounded-[2rem] p-6 sm:p-10 border border-champagne/35 relative overflow-hidden">
+                <div class="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-champagne/80 to-transparent"></div>
+                <div class="absolute -top-24 -right-24 w-60 h-60 bg-champagne/12 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-24 w-60 h-60 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                <!-- Header Emblem & Title -->
+                <div class="text-center relative z-10 mb-7">
+                    <div id="pred-svg-container" class="w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-full bg-gradient-to-b from-champagne/18 to-transparent border border-champagne/45 flex items-center justify-center shadow-[0_0_38px_rgba(212,175,55,0.22)] mb-5">
+                        <!-- Large Custom Gold SVG -->
+                    </div>
+                    <p id="pred-personalized-lead" class="text-champagne-light/90 text-sm sm:text-base font-medium mb-1.5"></p>
+                    <h2 id="pred-title" class="font-heading text-3xl sm:text-5xl font-bold champagne-text">මේෂ ලග්නය</h2>
+                    <p id="pred-latin" class="font-cinzel text-xs tracking-[0.28em] text-slate-400 uppercase mt-1.5">ARIES • 2027</p>
+                </div>
+
+                <div class="gold-divider mb-7">
+                    <span class="w-1.5 h-1.5 rotate-45 bg-champagne"></span>
+                </div>
+
+                <!-- Rich Optimistic Prediction Body -->
+                <div class="bg-black/25 rounded-2xl p-5 sm:p-7 border border-champagne/15 mb-7 relative z-10 space-y-4">
+                    <p id="pred-motto" class="font-heading text-xl sm:text-2xl font-bold text-champagne-light text-center leading-snug"></p>
+                    <p id="pred-body-1" class="text-slate-100/95 text-[15px] sm:text-base leading-[1.9] font-normal"></p>
+                    <p id="pred-body-2" class="text-slate-200/90 text-[15px] sm:text-base leading-[1.9] font-light"></p>
+                </div>
+
+                <!-- 4 Lucky Attributes Tiles -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8 relative z-10">
+                    <div class="bg-white/[0.03] border border-champagne/20 rounded-2xl p-3.5 text-center">
+                        <p class="text-[11px] text-slate-400 mb-1.5">සුබ වර්ණය</p>
+                        <div class="flex items-center justify-center gap-2">
+                            <span id="pred-color-swatch" class="w-3.5 h-3.5 rounded-full border border-white/40 inline-block"></span>
+                            <span id="pred-color-name" class="text-sm font-semibold text-champagne-light">රතු</span>
+                        </div>
+                    </div>
+                    <div class="bg-white/[0.03] border border-champagne/20 rounded-2xl p-3.5 text-center">
+                        <p class="text-[11px] text-slate-400 mb-1.5">සුබ අංකය</p>
+                        <span id="pred-number" class="font-cinzel text-base font-bold champagne-text">09</span>
+                    </div>
+                    <div class="bg-white/[0.03] border border-champagne/20 rounded-2xl p-3.5 text-center">
+                        <p class="text-[11px] text-slate-400 mb-1.5">සුබ දිනය</p>
+                        <span id="pred-day" class="text-sm font-semibold text-champagne-light">අඟහරුවාදා</span>
+                    </div>
+                    <div class="bg-white/[0.03] border border-champagne/20 rounded-2xl p-3.5 text-center">
+                        <p class="text-[11px] text-slate-400 mb-1.5">සුබ මැණික</p>
+                        <span id="pred-gem" class="text-sm font-semibold text-champagne-light">රතු කොරල්</span>
+                    </div>
+                </div>
+
+                <!-- 4 Animated Cosmic Meters -->
+                <div class="space-y-4 mb-9 relative z-10">
+                    <div>
+                        <div class="flex justify-between text-xs sm:text-sm mb-1.5">
+                            <span class="text-slate-200">ආදරය හා සබඳතා</span>
+                            <span id="meter-love-val" class="font-cinzel font-bold text-champagne-light">94%</span>
+                        </div>
+                        <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+                            <div id="meter-love-bar" class="meter-fill h-full rounded-full bg-gradient-to-r from-[#e6b7a9] to-[#d4af37]"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs sm:text-sm mb-1.5">
+                            <span class="text-slate-200">වෘත්තීය හා ධනය</span>
+                            <span id="meter-career-val" class="font-cinzel font-bold text-champagne-light">95%</span>
+                        </div>
+                        <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+                            <div id="meter-career-bar" class="meter-fill h-full rounded-full bg-gradient-to-r from-[#aa7c11] to-[#f7e7ce]"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs sm:text-sm mb-1.5">
+                            <span class="text-slate-200">සෞඛ්‍යය හා මානසික සුවය</span>
+                            <span id="meter-health-val" class="font-cinzel font-bold text-champagne-light">92%</span>
+                        </div>
+                        <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+                            <div id="meter-health-bar" class="meter-fill h-full rounded-full bg-gradient-to-r from-[#38bdf8] to-[#f7e7ce]"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs sm:text-sm mb-1.5">
+                            <span class="text-slate-200">වාසනාව හා ජයග්‍රහණ</span>
+                            <span id="meter-luck-val" class="font-cinzel font-bold text-champagne-light">96%</span>
+                        </div>
+                        <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+                            <div id="meter-luck-bar" class="meter-fill h-full rounded-full bg-gradient-to-r from-[#d4af37] to-[#fffaf0]"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-3 relative z-10">
+                    <button id="share-blessing-btn" class="flex-1 btn-champagne py-3.5 px-5 rounded-full text-sm sm:text-[15px] cursor-pointer">
+                        සුබ පැතුම් කාඩ්පත බෙදාගන්න
+                    </button>
+                    <button id="pred-another-btn" class="flex-1 luxury-glass py-3.5 px-5 rounded-full border-champagne/35 text-champagne-light text-sm sm:text-[15px] hover:border-champagne transition cursor-pointer">
+                        වෙනත් ලග්නයක් තෝරන්න
+                    </button>
+                    <button id="pred-home-btn" class="luxury-glass py-3.5 px-5 rounded-full border-white/15 text-slate-200 text-sm sm:text-[15px] hover:border-champagne/50 transition cursor-pointer">
+                        මුල් පිටුවට
+                    </button>
+                </div>
+
+                <!-- Card Footer Signature -->
+                <div class="mt-8 pt-5 border-t border-champagne/15 text-center relative z-10 flex flex-col items-center gap-3">
+                    <button class="open-share-modal-btn luxury-glass py-2 px-5 rounded-full border border-champagne/40 text-champagne-light hover:border-champagne transition inline-flex items-center gap-2 text-xs cursor-pointer">
+                        <span>යාලුවන් සමඟ බෙදාගන්න</span>
+                    </button>
+                    <div>
+                        <p class="sender-brand-en font-cinzel text-[11px] tracking-[0.26em] uppercase champagne-text font-bold">Wishing by Amith</p>
+                        <p class="text-[11px] text-slate-400 mt-1">ඔබ වෙනුවෙන්ම ආදරයෙන් සුබ පතන්නේ: <span class="sender-brand-si text-champagne-light font-medium">අමිත්</span></p>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ==================== PUBLIC SHARE WITH FRIENDS MODAL ==================== -->
+    <div id="share-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="luxury-glass rounded-3xl max-w-md w-full p-6 sm:p-8 border border-champagne/40 relative">
+            <button id="close-share-btn" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer">✕</button>
+
+            <p class="font-cinzel text-[10px] tracking-[0.25em] uppercase text-champagne-light/70 mb-1">Share the Blessing</p>
+            <h3 class="font-heading text-2xl font-bold champagne-text leading-snug mb-2">
+                ඔබේ නමින් සුබ පතන්න!
+            </h3>
+            <p class="text-xs text-slate-300/90 mb-5 leading-relaxed">
+                ඔබේ නම ඇතුළත් කර, 2027 සුබ නව වසරේ ආශිර්වාදය සහ ලග්න පලාපල ඔබේම නමින් යහළුවන් වෙත යවන්න.
+            </p>
+
+            <div class="space-y-4">
+                <div>
+                    <label for="share-sender-input" class="block text-xs font-semibold text-champagne-light mb-1.5">ඔබේ නම ඇතුළත් කරන්න</label>
+                    <input type="text" id="share-sender-input" placeholder="උදා: කසුන් / Kasun"
+                        class="w-full px-4 py-3 rounded-xl bg-black/45 border border-champagne/30 text-white placeholder-slate-500 focus:outline-none focus:border-champagne text-sm">
+                </div>
+
+                <div>
+                    <label for="share-friend-input" class="block text-xs font-semibold text-champagne-light mb-1.5">යාලුවාගේ නම (අත්‍යවශ්‍ය නොවේ)</label>
+                    <input type="text" id="share-friend-input" placeholder="උදා: නිමේෂා / Nimesha"
+                        class="w-full px-4 py-3 rounded-xl bg-black/45 border border-champagne/30 text-white placeholder-slate-500 focus:outline-none focus:border-champagne text-sm">
+                </div>
+
+                <button id="share-generate-btn" class="btn-champagne w-full py-3.5 rounded-xl text-sm sm:text-base cursor-pointer">
+                    ලින්ක් එක සාදන්න
+                </button>
+
+                <!-- Generated Output -->
+                <div id="share-output-box" class="hidden pt-3 border-t border-white/10 space-y-3">
+                    <div>
+                        <label class="block text-[11px] text-slate-400 mb-1">ඔබේ පුද්ගලීකරණය කළ ලින්ක් එක:</label>
+                        <input type="text" id="share-link-output" readonly
+                            class="w-full px-3 py-2.5 rounded-lg bg-black/55 border border-champagne/25 text-champagne-light text-xs font-mono">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button id="share-copy-btn" class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/15 transition cursor-pointer">
+                            Copy Link
+                        </button>
+                        <button id="share-whatsapp-btn" class="py-2.5 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold transition cursor-pointer">
+                            WhatsApp හරහා යවන්න
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== HIDDEN ADMIN LINK GENERATOR MODAL ==================== -->
+    <div id="admin-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="luxury-glass rounded-3xl max-w-md w-full p-6 sm:p-8 border border-champagne/40 relative">
+            <button id="close-admin-btn" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer">✕</button>
+
+            <div class="flex items-center justify-between mb-1 pr-8">
+                <p class="font-cinzel text-[10px] tracking-[0.25em] uppercase text-champagne-light/70">Admin Control</p>
+                <span class="sender-brand-en font-cinzel text-[10px] tracking-[0.18em] uppercase champagne-text font-bold">Wishing by Amith</span>
+            </div>
+            <h3 class="font-heading text-2xl font-bold champagne-text leading-snug mb-2">
+                පුද්ගලීකරණය කළ සුබ පැතුම් සබැඳි සාදන්න
+            </h3>
+            <p class="text-xs text-slate-300/90 mb-5 leading-relaxed">
+                ඔබේ මිතුරාගේ හෝ ආදරණීයයාගේ නම ඇතුළත් කර එම පුද්ගලයාටම ගැළපෙන 2027 සුබ පැතුම් සබැඳිය සකසා ගන්න.
+            </p>
+
+            <div class="space-y-4">
+                <div>
+                    <label for="admin-sender-input" class="block text-xs font-semibold text-champagne-light mb-1.5">සුබ පතන්නාගේ නම (?from=)</label>
+                    <input type="text" id="admin-sender-input" placeholder="උදා: අමිත් / Amith"
+                        class="w-full px-4 py-3 rounded-xl bg-black/45 border border-champagne/30 text-white placeholder-slate-500 focus:outline-none focus:border-champagne text-sm">
+                </div>
+
+                <div>
+                    <label for="admin-name-input" class="block text-xs font-semibold text-champagne-light mb-1.5">මිතුරාගේ නම (සිංහල හෝ ඉංග්‍රීසි)</label>
+                    <input type="text" id="admin-name-input" placeholder="උදා: කසුන් / නිමේෂා / Kasun"
+                        class="w-full px-4 py-3 rounded-xl bg-black/45 border border-champagne/30 text-white placeholder-slate-500 focus:outline-none focus:border-champagne text-sm">
+                </div>
+
+                <div>
+                    <label for="admin-msg-input" class="block text-xs font-semibold text-champagne-light mb-1.5">විශේෂ කෙටි සටහනක් (අත්‍යවශ්‍ය නොවේ)</label>
+                    <input type="text" id="admin-msg-input" placeholder="උදා: ඔබේ සියලු සිහින සැබෑ වන සුබ නව වසරක් වේවා!"
+                        class="w-full px-4 py-3 rounded-xl bg-black/45 border border-champagne/30 text-white placeholder-slate-500 focus:outline-none focus:border-champagne text-sm">
+                </div>
+
+                <button id="generate-link-btn" class="btn-champagne w-full py-3.5 rounded-xl text-sm sm:text-base cursor-pointer">
+                    සබැඳිය සාදන්න (Generate Link)
+                </button>
+
+                <!-- Generated Output -->
+                <div id="admin-output-box" class="hidden pt-3 border-t border-white/10 space-y-3">
+                    <div>
+                        <label class="block text-[11px] text-slate-400 mb-1">සැකසූ සබැඳිය:</label>
+                        <input type="text" id="admin-link-output" readonly
+                            class="w-full px-3 py-2.5 rounded-lg bg-black/55 border border-champagne/25 text-champagne-light text-xs font-mono">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button id="admin-copy-btn" class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/15 transition cursor-pointer">
+                            සබැඳිය පිටපත් කරන්න
+                        </button>
+                        <button id="admin-whatsapp-btn" class="py-2.5 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold transition cursor-pointer">
+                            WhatsApp මගින් යවන්න
+                        </button>
+                    </div>
+                    <button id="admin-preview-btn" class="w-full py-2.5 rounded-xl bg-indigo-600/60 hover:bg-indigo-600 text-white text-xs font-semibold border border-indigo-400/30 transition cursor-pointer">
+                        දැන් පෙරදසුන් කරන්න (Preview Now)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="luxury-glass px-6 py-3 rounded-full border border-champagne/45 text-champagne-light text-sm font-medium shadow-2xl">
+        සාර්ථකව පිටපත් කරන ලදී!
+    </div>
+
+    <script>
+        /* =====================================================================
+           1. CUSTOM GOLD SVG ZODIAC EMBLEMS (Crisp, Luxury Vector Geometry)
+        ===================================================================== */
+        const ZODIAC_SVGS = {
+            mesha: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full">
+                <circle cx="32" cy="32" r="28" stroke-opacity="0.22" stroke-width="1"/>
+                <path d="M32 50V26M32 26C32 16 20 12 16 20C13 26 20 30 23 27M32 26C32 16 44 12 48 20C51 26 44 30 41 27"/>
+            </svg>`,
+            vrushabha: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full">
+                <circle cx="32" cy="32" r="28" stroke-opacity="0.22" stroke-width="1"/>
+                <circle cx="32" cy="37" r="12"/>
+                <path d="M18 15C19 23 25 25 32 25C39 25 45 23 46 15"/>
+            </svg>`,
+            mithuna: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full">
+                <circle cx="32" cy="32" r="28" stroke-opacity="0.22" stroke-width="1"/>
+                <path d="M16 17C26 21 38 21 48 17M16 47C26 43 38 43 48 47M25 20V44M39 20V44"/>
+            </svg>`,
+            kataka: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full">
+                <circle cx="32" cy="32" r="28" stroke-opacity="0.22" stroke-width="1"/>
+                <circle cx="20" cy="26" r="5"/>
+                <circle cx="44" cy="38" r="5"/>
+                <path d="M15 26C19 14 38 14 48 24M49 38C45 50 26 50 16 40"/>
+            </svg>`,
+            sinha: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full">
+                <circle cx="32" cy="32" r="28" stroke-opacity="0.22" stroke-width="1"/>
+                <circle cx="21" cy="38" r="6"/>
+                <path d="M26 34C24 22 33 14 41 19C47 23 44 33 41 41C39 46 43 50 48 46"/>
+            </svg>`,
+            kanya: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full">
+                <circle cx="32" cy="32" r="28" stroke-opacity="0.22" stroke-width="1"/>
+                <path d="M15 20V42M15 26C19 18 25 18 25 26V42M25 26C29 18 35 18 35 26V42M35 26C39 18 45 20 45 28C45 38 35 45 29 48M35 35C41 39 46 44 49 48"/>
+            </svg>`,
+            thula: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full">
+                <circle cx="32" cy="32" r="28" stroke-opacity="0.22" stroke-width="1"/>
+                <path d="M14 44H50M14 35H24C21 29 25 21 32 21C39 21 43 29 40 35H50"/>
+            </svg>`,
+            vrushchika: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full">
+                <circle cx="32" cy="32" r="28" stroke-opacity="0.22" stroke-width="1"/>
+                <path d="M14 20V42M14 26C18 18 24 18 24 26V42M24 26C28 18 34 18 34 26V42C34 48 41 48 47 41M42 40L48 40L47 46"/>
+            </svg>`,
+            dhanu: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full">
+                <circle cx="32" cy="32" r="28" stroke-opacity="0.22" stroke-width="1"/>
+                <path d="M17 47L47 17M34 17H47V30M21 30L34 43"/>
+            </svg>`,
+            makara: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full">
+                <circle cx="32" cy="32" r="28" stroke-opacity="0.22" stroke-width="1"/>
+                <path d="M16 20V38M16 26C20 18 27 18 27 26V40C27 47 36 49 41 43C45 38 45 31 39 30C33 29 31 36 37 42C41 46 47 48 49 46"/>
+            </svg>`,
+            kumbha: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full">
+                <circle cx="32" cy="32" r="28" stroke-opacity="0.22" stroke-width="1"/>
+                <path d="M13 27L20 21L26 27L32 21L38 27L44 21L51 27M13 41L20 35L26 41L32 35L38 41L44 35L51 41"/>
+            </svg>`,
+            meena: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full">
+                <circle cx="32" cy="32" r="28" stroke-opacity="0.22" stroke-width="1"/>
+                <path d="M22 15C30 25 30 39 22 49M42 15C34 25 34 39 42 49M15 32H49"/>
+            </svg>`
+        };
+
+        /* =====================================================================
+           2. 12 ZODIAC DATA (Impeccable, Natural, Elevated Sinhala)
+        ===================================================================== */
+        const ZODIAC_DATA = [
+            {
+                id: 'mesha', name: 'මේෂ', full: 'මේෂ ලග්නය', en: 'Aries',
+                colorName: 'රතු / රන්වන්', colorHex: '#dc2626', number: '09', day: 'අඟහරුවාදා', gem: 'රතු කොරල්',
+                love: 94, career: 96, health: 91, luck: 95,
+                motto: 'නව ආරම්භයන්ගෙන් බැබළෙන ජයග්‍රාහී වසරකි',
+                body1: '2027 වසර ඔබේ ජීවිතයේ නව පරිච්ඡේදයක් ආරම්භ කරන අතිශය සුබ වසරකි. දිගු කලක් පුරා ඔබ හිතේ දරාගෙන සිටි උදාර ඉලක්කයක් මල්ඵල ගැන්වීමට අවශ්‍ය ශක්තිය හා නිවැරදි අවස්ථා නිරායාසයෙන්ම උදා වනු ඇත. වෘත්තීය සහ ව්‍යාපාරික ක්ෂේත්‍රයන්හි ඔබේ දක්ෂතාවන්ට නිසි ඇගයීමක් මෙන්ම ආර්ථික ස්ථාවරත්වයක්ද හිමි වේ.',
+                body2: 'පෞද්ගලික ජීවිතයේදී හිතවතුන්ගේ සහ ආදරණීයන්ගේ පූර්ණ ආශිර්වාදය ඔබ සමඟ රැඳී පවතී. සිතට සැහැල්ලුවක් ගෙන දෙන සුබ ආරංචි රැසක් ලැබෙන අතර, ධනාත්මක සිතුවිලි තුළින් සෑම අභියෝගයක්ම ජය ගැනීමට ඔබට හැකි වනු ඇත.'
+            },
+            {
+                id: 'vrushabha', name: 'වෘෂභ', full: 'වෘෂභ ලග්නය', en: 'Taurus',
+                colorName: 'මරකත කොළ', colorHex: '#10b981', number: '06', day: 'සිකුරාදා', gem: 'දියමන්ති / සුදු පුෂ්පරාග',
+                love: 96, career: 93, health: 95, luck: 94,
+                motto: 'සෞභාග්‍යය සහ මානසික සැනසීම උතුරන වසරකි',
+                body1: 'උදා වූ 2027 නව වසර ඔබේ දිවියට සැබෑම සෞභාග්‍යය සහ සාමය රැගෙන එයි. මූල්‍ය කළමනාකරණයේදී ඔබ ගන්නා දූරදර්ශී තීරණ හේතුවෙන් ආර්ථික වශයෙන් ඉතා ස්ථාවර තත්ත්වයකට පත් වීමට හැකියාව ලැබේ. නව ආයෝජන හා නිවාස දේපළ සම්බන්ධ කටයුතු සඳහා අතිශයින්ම හිතකර කාලයකි.',
+                body2: 'පවුලේ සමගිය සහ ආදර සබඳතා තවදුරටත් ශක්තිමත් වන අතර, ඔබේ කරුණාවන්ත ගුණය නිසා සමාජයේ විශේෂ ගෞරවයක් හිමි වේ. ශරීර සෞඛ්‍යය මෙන්ම මානසික සුවයද ඉතා යහපත් මට්ටමක පවතිනු ඇත.'
+            },
+            {
+                id: 'mithuna', name: 'මිථුන', full: 'මිථුන ලග්නය', en: 'Gemini',
+                colorName: 'රන්වන් කහ', colorHex: '#eab308', number: '05', day: 'බදාදා', gem: 'පච්ච / මරකත',
+                love: 92, career: 95, health: 90, luck: 96,
+                motto: 'නිර්මාණශීලී ජයග්‍රහණ සහ නව අවස්ථා පිරි වසරකි',
+                body1: '2027 වසර ඔබේ බුද්ධිය සහ නිර්මාණශීලී හැකියාවන් ලෝකය ඉදිරියේ විදහා දැක්වීමට කදිම අවස්ථාවකි. නව මිතුරන්, වටිනා වෘත්තීය සබඳතා සහ අධ්‍යාපනික ජයග්‍රහණ ඔබේ අනාගත ගමන්මඟ ආලෝකවත් කරයි. සන්නිවේදන හා තාක්ෂණික අංශවල නියැළෙන්නන්ට විශේෂ ප්‍රගතියක් අත්වේ.',
+                body2: 'ප්‍රීතිමත් ගමන් බිමන් සහ සිත ප්‍රබෝධමත් කරන අත්දැකීම් රැසක් මේ වසරේදී ඔබට හිමි වේ. අලුත් අදහස් ක්‍රියාත්මක කිරීමට බිය නොවී ඉදිරියට යාමෙන් අපේක්ෂිත ප්‍රතිඵලවලටත් වඩා ඉහළ සාර්ථකත්වයක් ළඟා කර ගත හැකිය.'
+            },
+            {
+                id: 'kataka', name: 'කටක', full: 'කටක ලග්නය', en: 'Cancer',
+                colorName: 'මුතු සුදු', colorHex: '#e2e8f0', number: '02', day: 'සඳුදා', gem: 'මුතු',
+                love: 98, career: 91, health: 94, luck: 95,
+                motto: 'ආදරය, සෙනෙහස සහ සාමය දෝරෙ ගලන වසරකි',
+                body1: '2027 වසර ඔබේ හදවතට විශාල සැනසීමක් සහ සතුටක් ගෙන දෙන අතිශය සුන්දර වසරකි. පවුලේ සබඳතා සහ ආදර ජීවිතය සඳහා ඉතාම වාසනාවන්ත කාල පරිච්ඡේදයකි. ඔබේ කැපවීම, ඉවසීම සහ පරාර්ථකාමී බව නිසා ජීවිතයේ විශාල ආශිර්වාදයන් නිරායාසයෙන්ම ලැබෙනු ඇත.',
+                body2: 'රැකියා ස්ථානයේ සුහදශීලී පරිසරයක් නිර්මාණය වන අතර ඔබේ සේවය ඇගයීමට ලක් වේ. නිවසේ දියුණුවට හෝ අලංකරණයට සම්බන්ධ සුභ සිහිනයක් මේ වසරේදී සැබෑ වීමට වැඩි ඉඩකඩක් පවතී.'
+            },
+            {
+                id: 'sinha', name: 'සිංහ', full: 'සිංහ ලග්නය', en: 'Leo',
+                colorName: 'තැඹිලි රන්', colorHex: '#f59e0b', number: '01', day: 'ඉරිදා', gem: 'පද්මරාග (Ruby)',
+                love: 93, career: 98, health: 92, luck: 97,
+                motto: 'නායකත්වය සහ කීර්තිය බැබළෙන අභිමානවත් වසරකි',
+                body1: 'ඔබේ නම සහ කීර්තිය දසත පැතිර යන අභිමානවත් 2027 වසරක් ඔබ වෙනුවෙන් උදා වී ඇත. සහජ නායකත්ව කුසලතා තුළින් වෘත්තීය සහ ව්‍යාපාරික ක්ෂේත්‍රයේ ඉහළම තනතුරු හා ජයග්‍රහණ අත්කර ගැනීමට ඔබට හැකි වේ. ආත්ම විශ්වාසයෙන් යුතුව ගන්නා සෑම තීරණයක්ම සුබදායී ප්‍රතිඵල ගෙන දේ.',
+                body2: 'සමාජයේ ඔබේ පිළිගැනීම ඉහළ යන අතර ආදරණීයන්ගෙන් නොමඳ ගෞරවය සහ සහයෝගය ලැබේ. මූල්‍යමය වශයෙන් අලුත් ආදායම් මාර්ග විවර වන අතර ඔබේ ජීවන තත්ත්වය තවත් උසස් මට්ටමකට පත් වනු ඇත.'
+            },
+            {
+                id: 'kanya', name: 'කන්‍යා', full: 'කන්‍යා ලග්නය', en: 'Virgo',
+                colorName: 'නිල් මැණික්', colorHex: '#38bdf8', number: '05', day: 'බදාදා', gem: 'පච්ච මැණික්',
+                love: 92, career: 96, health: 96, luck: 94,
+                motto: 'සැලසුම් සියල්ල මල්ඵල ගැන්වෙන සරුසාර වසරකි',
+                body1: 'ඔබේ වෙහෙස මහන්සියට, කැපවීමට සහ සැලසුම්සහගත බවට 2027 වසරේදී උපරිම ප්‍රතිලාභ හිමි වේ. වෘත්තීය ජීවිතයේ ස්ථාවර දියුණුවක් සහ ආර්ථික වශයෙන් යහපත් ඉතිරියක් ඇති කර ගැනීමට ඔබට හැකියාව ලැබේ. කලක් තිස්සේ ප්‍රමාද වූ වැදගත් කාර්යයක් සාර්ථකව නිම කිරීමට අවස්ථාව සැලසේ.',
+                body2: 'ශරීර සෞඛ්‍යය සහ දෛනික ජීවන රටාව වඩාත් සමබර කර ගැනීමට හැකි වේ. ඔබේ බුද්ධිමත් උපදෙස් සහ සහාය අන් අයට විශාල ආශිර්වාදයක් වන අතර, එමගින් ඔබේ වටිනාකම තවත් වර්ධනය වනු ඇත.'
+            },
+            {
+                id: 'thula', name: 'තුලා', full: 'තුලා ලග්නය', en: 'Libra',
+                colorName: 'රෝස රන්', colorHex: '#e6b7a9', number: '06', day: 'සිකුරාදා', gem: 'දියමන්ති / සුදු මැණික්',
+                love: 97, career: 93, health: 94, luck: 95,
+                motto: 'සමබරතාවය, සුන්දරත්වය සහ ප්‍රේමය පිරි වසරකි',
+                body1: '2027 වසර ඔබේ ජීවිතයට සතුට, සුන්දරත්වය සහ මානසික නිදහස උපරිමයෙන් රැගෙන එන වසරකි. ආදර සබඳතා සහ හවුල් ව්‍යාපාර කටයුතු අතිශයින්ම සාර්ථක වන අතර අන්‍යෝන්‍ය අවබෝධය වර්ධනය වේ. කලාව, විලාසිතා හා නිර්මාණකරණ ක්ෂේත්‍රයන්හි නියැළෙන්නන්ට සුවිශේෂී ජයග්‍රහණ අත්වේ.',
+                body2: 'ඔබේ ආකර්ෂණීය පෞරුෂය සහ සාමකාමී ස්වභාවය නිසා නව අවස්ථා රැසක් උදා වේ. සිතට සතුට ගෙන දෙන සුබ අවස්ථා සහ ප්‍රීතිමත් හමුවීම්වලින් පිරුණු අපූරු වසරක් වනු ඇත.'
+            },
+            {
+                id: 'vrushchika', name: 'වෘශ්චික', full: 'වෘශ්චික ලග්නය', en: 'Scorpio',
+                colorName: 'ගැඹුරු රතු', colorHex: '#b91c1c', number: '09', day: 'අඟහරුවාදා', gem: 'රතු කොරල්',
+                love: 94, career: 95, health: 91, luck: 96,
+                motto: 'අසමසම ධෛර්යය සහ ජයග්‍රහණයේ වසරකි',
+                body1: 'ඔබේ නොසැලෙන අධිෂ්ඨානය සහ ආත්ම ශක්තිය නිසා 2027 වසරේදී සුවිශේෂී ජයග්‍රහණ රැසක් අත්කර ගැනීමට ඔබට හැකි වේ. ඕනෑම අභියෝගයක් දියුණුවේ අවස්ථාවක් බවට පත් කර ගැනීමේ හැකියාව ඔබ සතුය. වෘත්තීය සහ ව්‍යාපාරික අංශවලින් අනපේක්ෂිත ආර්ථික වාසි උදා වීමට වැඩි ඉඩක් පවතී.',
+                body2: 'සැඟවුණු දක්ෂතා එළිදැක්වෙන අතර හදවතට දැනෙන සුන්දර ආදර අත්දැකීම් රැසක්ද හිමි වේ. තමා කෙරෙහි ඇති විශ්වාසය තවත් දැඩි වන, ජීවිතයේ ශක්තිමත්ම වසරක් වනු ඇත.'
+            },
+            {
+                id: 'dhanu', name: 'ධනු', full: 'ධනු ලග්නය', en: 'Sagittarius',
+                colorName: 'පුෂ්පරාග කහ', colorHex: '#d4af37', number: '03', day: 'බ්‍රහස්පතින්දා', gem: 'කහ පුෂ්පරාග',
+                love: 93, career: 94, health: 96, luck: 98,
+                motto: 'නව සොයාගැනීම් සහ වාසනාවේ දොරටු විවර වන වසරකි',
+                body1: 'ඔබේ ජීවිතයට නව උද්‍යෝගයක්, දැනුමක් සහ අප්‍රමාණ වාසනාවක් රැගෙන 2027 වසර උදා වේ. විදේශ ගමන්, උසස් අධ්‍යාපන අවස්ථා හෝ නව වෘත්තීය බලාපොරොත්තු ඉටු වීමට අතිශයින්ම සුබ කාල පරිච්ඡේදයකි. ඔබේ ධනාත්මක දැක්ම සෑම තැනකදීම ජයග්‍රහණය ළඟා කර දෙයි.',
+                body2: 'හිතවතුන්ගෙන් සහ ගුරුවරුන්ගෙන් වටිනා මඟපෙන්වීම් ලැබෙන අතර මානසික හා ශාරීරික සුවය ඉතා යහපත් වේ. ලෝකය දෙස නව ඇසකින් බලමින් ඔබේ සිහින කරා පියමනින සුන්දර වසරකි.'
+            },
+            {
+                id: 'makara', name: 'මකර', full: 'මකර ලග්නය', en: 'Capricorn',
+                colorName: 'රාජකීය නිල්', colorHex: '#2563eb', number: '08', day: 'සෙනසුරාදා', gem: 'කාකනිල් (Blue Sapphire)',
+                love: 91, career: 98, health: 93, luck: 95,
+                motto: 'උසස්වීම් සහ ස්ථාවර දියුණුවේ මල්ඵල නෙළන වසරකි',
+                body1: 'දිගු කලක් තිස්සේ ඔබ මහන්සියෙන් ගොඩනැගූ අත්තිවාරම මත සාර්ථකත්වයේ මන්දිරය ඉදිවන වසරයි 2027. වෘත්තීය උසස්වීම්, ව්‍යාපාරික දියුණුව සහ සමාජ ගෞරවය ඔබට නොඅඩුව හිමි වේ. ඔබේ වගකීම හා කැපවීම සෑම දෙනාගේම පැසසුමට ලක් වනු ඇත.',
+                body2: 'මූල්‍යමය වශයෙන් ස්ථාවරත්වය තහවුරු වන අතර පවුලේ අය සමඟ සතුටින් කාලය ගත කිරීමට අවස්ථාව සැලසේ. අනාගතය පිළිබඳව විශාල විශ්වාසයක් සහ මානසික සැනසීමක් උදා වන උතුම් වසරකි.'
+            },
+            {
+                id: 'kumbha', name: 'කුම්භ', full: 'කුම්භ ලග්නය', en: 'Aquarius',
+                colorName: 'විදුලි නිල්', colorHex: '#06b6d4', number: '04', day: 'සෙනසුරාදා', gem: 'අමෙතිස්ට් / කාකනිල්',
+                love: 95, career: 94, health: 92, luck: 96,
+                motto: 'නවෝත්පාදන සහ සුබ පෙරළි රැසක් ගෙන එන වසරකි',
+                body1: '2027 වසර ඔබට නව අදහස්, නිර්මාණශීලී ව්‍යාපෘති සහ සුබවාදී වෙනස්කම් රැසක් රැගෙන එයි. තාක්ෂණය, අන්තර්ජාලය හෝ සමාජ සේවා කටයුතු හරහා විශාල ප්‍රගතියක් සහ ආර්ථික වාසි අත්කර ගත හැකිය. ඔබේ නිදහස් චින්තනය සමාජයට නව ආලෝකයක් ලබා දේ.',
+                body2: 'හිතවතුන්ගෙන් හා ආදරණීයන්ගෙන් ලැබෙන ශක්තිය නිසා සිතේ සතුට සැමදා රැඳී පවතී. නව දැනුම හා අත්දැකීම් ලබා ගනිමින් ඔබේ ජීවිතය තවත් උසස් තලයකට ඔසවා තැබිය හැකි වසරකි.'
+            },
+            {
+                id: 'meena', name: 'මීන', full: 'මීන ලග්නය', en: 'Pisces',
+                colorName: 'මුහුදු කොළ', colorHex: '#14b8a6', number: '07', day: 'බ්‍රහස්පතින්දා', gem: 'කහ පුෂ්පරාග',
+                love: 98, career: 92, health: 96, luck: 97,
+                motto: 'හදවතේ සිහින සැබෑ වන ආශිර්වාදනීය වසරකි',
+                body1: 'ඔබේ හදවතේ සුන්දරම ප්‍රාර්ථනා කිහිපයක් 2027 වසරේදී සැබෑ බවට පත්වේ. අධ්‍යාත්මික සුවය, කලාත්මක හැකියාවන් සහ ආදරණීය සබඳතා වර්ධනය වන අතිශය ප්‍රීතිමත් වසරකි. නොසිතූ මොහොතක ඔබේ ජීවිතයට විශාල වාසනාවක් හා සුබ අවස්ථාවක් උදා වනු ඇත.',
+                body2: 'ඔබේ කරුණාවන්ත හදවත නිසා සැමගේ ආදරය සහ ආශිර්වාදය ඔබ වෙත ගලා එයි. මානසික නිදහස, සාමය සහ සිනහව මුළු වසර පුරාම ඔබ සමඟ රැඳී පවතිනු ඇත.'
+            }
+        ];
+
+        /* =====================================================================
+           3. URL PERSONALIZATION (?name=... & ?from=... & ?msg=... & ?admin=true)
+        ===================================================================== */
+        const params = new URLSearchParams(window.location.search);
+        const friendName = (params.get('name') || '').trim();
+        const senderParam = (params.get('from') || '').trim();
+        const senderDisplayEn = senderParam || 'Amith';
+        const senderDisplaySi = senderParam || 'අමිත්';
+        const personalMsg = (params.get('msg') || params.get('note') || '').trim();
+        const isAdminFlag = params.get('admin') === 'true';
+
+        function applyPersonalization() {
+            const salutation = friendName ? `ආදරණීය ${friendName} වෙත,` : 'ආදරණීය ඔබ වෙත,';
+            document.getElementById('curtain-salutation').textContent = salutation;
+            document.getElementById('home-salutation').textContent = salutation;
+
+            document.querySelectorAll('.sender-brand-en').forEach(el => {
+                el.textContent = `Wishing by ${senderDisplayEn}`;
+            });
+            document.querySelectorAll('.sender-brand-si').forEach(el => {
+                el.textContent = senderDisplaySi;
+            });
+
+            const msgEl = document.getElementById('home-personal-msg');
+            if (personalMsg) {
+                msgEl.textContent = `“${personalMsg}”`;
+                msgEl.classList.remove('hidden');
+            }
+        }
+        applyPersonalization();
+
+        /* =====================================================================
+           4. CINEMATIC WEB AUDIO API (Lush Pad Anthem + Harp Arpeggio + SFX)
+        ===================================================================== */
+        let audioCtx = null;
+        let isMuted = false;
+        let masterGain = null;
+        let anthemStepTimer = null;
+        let chordTimer = null;
+        let anthemStep = 0;
+        let chordIndex = 0;
+
+        // Cmaj9 -> Am9 -> Fmaj7 -> G6 cinematic progression
+        const PAD_CHORDS = [
+            [130.81, 196.00, 246.94, 293.66], // Cmaj9
+            [110.00, 164.81, 196.00, 246.94], // Am9
+            [87.31,  130.81, 174.61, 220.00], // Fmaj7
+            [98.00,  146.83, 196.00, 220.00]  // G6
+        ];
+        const SUB_BASS = [65.41, 55.00, 43.65, 49.00];
+        const ARP_PATTERNS = [
+            [523.25, 659.25, 783.99, 987.77, 783.99, 659.25, 587.33, 783.99],
+            [440.00, 523.25, 659.25, 783.99, 659.25, 523.25, 493.88, 659.25],
+            [349.23, 440.00, 523.25, 659.25, 523.25, 440.00, 392.00, 523.25],
+            [392.00, 493.88, 587.33, 783.99, 659.25, 587.33, 493.88, 587.33]
+        ];
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return;
+                audioCtx = new AC();
+                masterGain = audioCtx.createGain();
+                masterGain.gain.value = isMuted ? 0 : 0.85;
+                masterGain.connect(audioCtx.destination);
+            }
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        function playTone(freq, duration = 1.4, vol = 0.04, type = 'sine') {
+            if (!audioCtx || !masterGain || isMuted || audioCtx.state !== 'running') return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(vol, now + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+            osc.connect(gain);
+            gain.connect(masterGain);
+            osc.start(now);
+            osc.stop(now + duration + 0.06);
+        }
+
+        function playWarmPadChord(freqs, bassFreq) {
+            if (!audioCtx || !masterGain || isMuted || audioCtx.state !== 'running') return;
+            const now = audioCtx.currentTime;
+            const dur = 3.8;
+
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(340, now);
+            filter.frequency.linearRampToValueAtTime(860, now + dur * 0.45);
+            filter.frequency.linearRampToValueAtTime(360, now + dur);
+
+            const padGain = audioCtx.createGain();
+            padGain.gain.setValueAtTime(0.0001, now);
+            padGain.gain.linearRampToValueAtTime(0.048, now + 0.9);
+            padGain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+            filter.connect(padGain);
+            padGain.connect(masterGain);
+
+            freqs.forEach((f, idx) => {
+                const osc = audioCtx.createOscillator();
+                osc.type = idx % 2 === 0 ? 'sawtooth' : 'triangle';
+                osc.frequency.setValueAtTime(f, now);
+                osc.detune.setValueAtTime(idx % 2 === 0 ? -6 : 6, now);
+                osc.connect(filter);
+                osc.start(now);
+                osc.stop(now + dur + 0.1);
+            });
+
+            // Soft Sub-Bass Pulse
+            const sub = audioCtx.createOscillator();
+            const subG = audioCtx.createGain();
+            sub.type = 'sine';
+            sub.frequency.setValueAtTime(bassFreq, now);
+            subG.gain.setValueAtTime(0.0001, now);
+            subG.gain.linearRampToValueAtTime(0.075, now + 0.25);
+            subG.gain.exponentialRampToValueAtTime(0.0001, now + dur * 0.85);
+            sub.connect(subG);
+            subG.connect(masterGain);
+            sub.start(now);
+            sub.stop(now + dur);
+        }
+
+        function playFireworkSound(intensity = 0.09) {
+            if (!audioCtx || !masterGain || isMuted || audioCtx.state !== 'running') return;
+            const now = audioCtx.currentTime;
+
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(102, now);
+            osc.frequency.exponentialRampToValueAtTime(28, now + 0.44);
+            g.gain.setValueAtTime(intensity, now);
+            g.gain.exponentialRampToValueAtTime(0.0008, now + 0.5);
+            osc.connect(g);
+            g.connect(masterGain);
+            osc.start(now);
+            osc.stop(now + 0.52);
+
+            const size = Math.floor(audioCtx.sampleRate * 0.28);
+            const buf = audioCtx.createBuffer(1, size, audioCtx.sampleRate);
+            const data = buf.getChannelData(0);
+            for (let i = 0; i < size; i++) {
+                data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (size * 0.28));
+            }
+            const noise = audioCtx.createBufferSource();
+            noise.buffer = buf;
+
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.value = 2200 + Math.random() * 1400;
+
+            const ng = audioCtx.createGain();
+            ng.gain.setValueAtTime(intensity * 0.42, now);
+            ng.gain.exponentialRampToValueAtTime(0.0008, now + 0.28);
+
+            noise.connect(filter);
+            filter.connect(ng);
+            ng.connect(masterGain);
+            noise.start(now);
+        }
+
+        function startAmbientChimes() {
+            if (anthemStepTimer) return;
+
+            const triggerChord = () => {
+                if (!isMuted) {
+                    playWarmPadChord(PAD_CHORDS[chordIndex % PAD_CHORDS.length], SUB_BASS[chordIndex % SUB_BASS.length]);
+                }
+                chordIndex++;
+            };
+            triggerChord();
+            chordTimer = setInterval(triggerChord, 3600);
+
+            anthemStepTimer = setInterval(() => {
+                if (isMuted) return;
+                const currentChordIdx = Math.max(0, (chordIndex - 1) % ARP_PATTERNS.length);
+                const pattern = ARP_PATTERNS[currentChordIdx];
+                const freq = pattern[anthemStep % pattern.length];
+                playTone(freq, 1.45, 0.028, 'triangle');
+                if (anthemStep % 4 === 0) {
+                    playTone(freq * 2, 1.8, 0.012, 'sine'); // sparkling bell overtone
+                }
+                anthemStep++;
+            }, 450);
+        }
+
+        document.getElementById('audio-toggle-btn').addEventListener('click', () => {
+            initAudio();
+            isMuted = !isMuted;
+            if (masterGain && audioCtx) {
+                masterGain.gain.setTargetAtTime(isMuted ? 0 : 0.85, audioCtx.currentTime, 0.08);
+            }
+            document.getElementById('music-viz').classList.toggle('paused', isMuted);
+            document.getElementById('music-label').textContent = isMuted ? 'OFF' : 'ON';
+            showToast(isMuted ? 'සංගීතය නිහඬ කරන ලදී' : 'සංගීතය සක්‍රීය කරන ලදී');
+        });
+
+        /* =====================================================================
+           5. HIGH-FPS MULTI-STAGE FIREWORKS & STARDUST ENGINE
+        ===================================================================== */
+        const canvas = document.getElementById('fx-canvas');
+        const ctx = canvas.getContext('2d');
+        let cw = window.innerWidth;
+        let ch = window.innerHeight;
+        let rockets = [];
+        let particles = [];
+        let stardust = [];
+        let fxMode = 'fireworks'; // 'fireworks' | 'ambient'
+        let launchInterval = null;
+
+        function resizeCanvas() {
+            cw = canvas.width = window.innerWidth;
+            ch = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const GOLD_PALETTE = ['#fffaf0', '#f7e7ce', '#d4af37', '#fbbf24', '#e6b7a9', '#c7d2fe'];
+
+        function initStardust() {
+            stardust = [];
+            const count = Math.min(60, Math.floor((cw * ch) / 18000));
+            for (let i = 0; i < count; i++) {
+                stardust.push({
+                    x: Math.random() * cw,
+                    y: Math.random() * ch,
+                    vx: (Math.random() - 0.5) * 0.25,
+                    vy: -0.18 - Math.random() * 0.45,
+                    r: 0.7 + Math.random() * 1.9,
+                    phase: Math.random() * Math.PI * 2,
+                    alpha: 0.2 + Math.random() * 0.55
+                });
+            }
+        }
+        initStardust();
+
+        function launchRocket(tx, ty) {
+            rockets.push({
+                x: cw * (0.18 + Math.random() * 0.64),
+                y: ch + 10,
+                tx: tx !== undefined ? tx : cw * (0.12 + Math.random() * 0.76),
+                ty: ty !== undefined ? ty : ch * (0.12 + Math.random() * 0.36),
+                speed: 7.5 + Math.random() * 3.5,
+                color: GOLD_PALETTE[Math.floor(Math.random() * GOLD_PALETTE.length)],
+                willow: Math.random() > 0.45,
+                trail: []
+            });
+        }
+
+        function burstFirework(x, y, color, willow = false) {
+            const count = willow ? 52 : 44;
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.18;
+                const speed = willow ? (1.6 + Math.random() * 3.6) : (2.2 + Math.random() * 4.8);
+                particles.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    color: Math.random() > 0.25 ? color : '#fffaf0',
+                    alpha: 1,
+                    decay: willow ? (0.0085 + Math.random() * 0.007) : (0.013 + Math.random() * 0.011),
+                    gravity: willow ? 0.048 : 0.055,
+                    drag: willow ? 0.968 : 0.974,
+                    size: willow ? (1.3 + Math.random() * 1.4) : (1.6 + Math.random() * 2.0)
+                });
+            }
+            if (fxMode === 'fireworks') playFireworkSound(0.065 + Math.random() * 0.04);
+        }
+
+        function animateCanvas() {
+            ctx.fillStyle = fxMode === 'fireworks' ? 'rgba(4, 6, 13, 0.20)' : 'rgba(4, 6, 13, 0.30)';
+            ctx.fillRect(0, 0, cw, ch);
+
+            // Stardust particles
+            for (const s of stardust) {
+                s.x += s.vx;
+                s.y += s.vy;
+                s.phase += 0.025;
+                if (s.y < -10) { s.y = ch + 10; s.x = Math.random() * cw; }
+                const a = s.alpha * (0.55 + 0.45 * Math.sin(s.phase));
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(247, 231, 206, ${a})`;
+                ctx.fill();
+            }
+
+            // Rockets
+            for (let i = rockets.length - 1; i >= 0; i--) {
+                const r = rockets[i];
+                const dx = r.tx - r.x;
+                const dy = r.ty - r.y;
+                const dist = Math.hypot(dx, dy);
+
+                r.trail.push({ x: r.x, y: r.y });
+                if (r.trail.length > 7) r.trail.shift();
+
+                if (dist < r.speed + 5) {
+                    burstFirework(r.x, r.y, r.color, r.willow);
+                    rockets.splice(i, 1);
+                } else {
+                    r.x += (dx / dist) * r.speed;
+                    r.y += (dy / dist) * r.speed;
+
+                    ctx.beginPath();
+                    ctx.arc(r.x, r.y, 2.2, 0, Math.PI * 2);
+                    ctx.fillStyle = r.color;
+                    ctx.fill();
+
+                    for (let t = 0; t < r.trail.length; t++) {
+                        ctx.beginPath();
+                        ctx.arc(r.trail[t].x, r.trail[t].y, 1.3, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(212, 175, 55, ${(t / r.trail.length) * 0.45})`;
+                        ctx.fill();
+                    }
+                }
+            }
+
+            // Explosion particles
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.vx *= p.drag;
+                p.vy *= p.drag;
+                p.vy += p.gravity;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.alpha -= p.decay;
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                } else {
+                    ctx.save();
+                    ctx.globalAlpha = p.alpha;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.shadowBlur = 9;
+                    ctx.shadowColor = p.color;
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            requestAnimationFrame(animateCanvas);
+        }
+        animateCanvas();
+
+        function startFireworksShow() {
+            if (launchInterval) clearInterval(launchInterval);
+            launchRocket();
+            setTimeout(() => launchRocket(), 380);
+            setTimeout(() => launchRocket(), 820);
+            launchInterval = setInterval(() => {
+                if (fxMode === 'fireworks') {
+                    launchRocket();
+                    if (Math.random() > 0.55) setTimeout(() => launchRocket(), 280);
+                }
+            }, 1750);
+        }
+
+        /* =====================================================================
+           6. MULTI-VIEW NAVIGATION & ZODIAC RENDERING
+        ===================================================================== */
+        const viewMap = {
+            home: document.getElementById('view-home'),
+            zodiac: document.getElementById('view-zodiac'),
+            prediction: document.getElementById('view-prediction')
+        };
+        let activeZodiac = null;
+
+        function navigateTo(viewKey) {
+            Object.entries(viewMap).forEach(([k, el]) => {
+                if (k === viewKey) {
+                    el.classList.add('active');
+                    requestAnimationFrame(() => {
+                        requestAnimationFrame(() => el.classList.add('visible'));
+                    });
+                } else {
+                    el.classList.remove('visible');
+                    setTimeout(() => {
+                        if (!el.classList.contains('visible')) el.classList.remove('active');
+                    }, 420);
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            fxMode = viewKey === 'home' ? 'fireworks' : 'ambient';
+        }
+
+        // Populate 12-Zodiac Grid (View 2)
+        const zodiacGrid = document.getElementById('zodiac-grid');
+        ZODIAC_DATA.forEach((z, idx) => {
+            const tile = document.createElement('button');
+            tile.className = 'zodiac-tile rounded-2xl p-5 sm:p-6 flex flex-col items-center justify-center text-center cursor-pointer';
+            tile.innerHTML = `
+                <span class="font-cinzel text-[10px] tracking-widest text-champagne-light/45 absolute top-3 left-3.5">${String(idx + 1).padStart(2, '0')}</span>
+                <div class="zodiac-svg w-14 h-14 sm:w-16 sm:h-16 text-champagne-light mb-3">${ZODIAC_SVGS[z.id]}</div>
+                <div class="font-heading text-xl sm:text-2xl font-bold text-champagne-light">${z.name}</div>
+                <div class="font-cinzel text-[10px] tracking-[0.22em] text-slate-400 uppercase mt-0.5">${z.en}</div>
+            `;
+            tile.addEventListener('click', () => {
+                initAudio();
+                playTone(587.33, 1.0, 0.045, 'triangle');
+                setTimeout(() => playTone(880.00, 1.2, 0.035, 'sine'), 90);
+                showPrediction(z);
+            });
+            zodiacGrid.appendChild(tile);
+        });
+
+        function showPrediction(z) {
+            activeZodiac = z;
+            document.getElementById('pred-svg-container').innerHTML = `<div class="w-16 h-16 sm:w-20 sm:h-20 text-champagne-light">${ZODIAC_SVGS[z.id]}</div>`;
+            document.getElementById('pred-personalized-lead').textContent = friendName
+                ? `${friendName}, 2027 වසරේ ඔබේ ${z.full} පලාපල`
+                : `2027 වසරේ ඔබේ ${z.full} පලාපල`;
+            document.getElementById('pred-title').textContent = z.full;
+            document.getElementById('pred-latin').textContent = `${z.en.toUpperCase()} • 2027`;
+            document.getElementById('pred-motto').textContent = `“${z.motto}”`;
+            document.getElementById('pred-body-1').textContent = z.body1;
+            document.getElementById('pred-body-2').textContent = z.body2;
+
+            document.getElementById('pred-color-swatch').style.backgroundColor = z.colorHex;
+            document.getElementById('pred-color-name').textContent = z.colorName;
+            document.getElementById('pred-number').textContent = z.number;
+            document.getElementById('pred-day').textContent = z.day;
+            document.getElementById('pred-gem').textContent = z.gem;
+
+            const bars = [
+                ['love', z.love],
+                ['career', z.career],
+                ['health', z.health],
+                ['luck', z.luck]
+            ];
+            bars.forEach(([k, v]) => {
+                document.getElementById(`meter-${k}-val`).textContent = `${v}%`;
+                document.getElementById(`meter-${k}-bar`).style.width = '0%';
+            });
+
+            navigateTo('prediction');
+            burstFirework(cw * 0.25, ch * 0.20, '#d4af37', true);
+            burstFirework(cw * 0.75, ch * 0.20, '#f7e7ce', false);
+
+            setTimeout(() => {
+                bars.forEach(([k, v]) => {
+                    document.getElementById(`meter-${k}-bar`).style.width = `${v}%`;
+                });
+            }, 340);
+        }
+
+        // Event Bindings
+        document.getElementById('enter-btn').addEventListener('click', () => {
+            initAudio();
+            startAmbientChimes();
+            document.getElementById('entry-curtain').classList.add('closed');
+            document.getElementById('top-controls').classList.remove('opacity-0');
+            navigateTo('home');
+            startFireworksShow();
+        });
+
+        document.getElementById('to-zodiac-btn').addEventListener('click', () => {
+            initAudio();
+            playTone(523.25, 0.9, 0.04, 'triangle');
+            navigateTo('zodiac');
+        });
+
+        document.getElementById('replay-fireworks-btn').addEventListener('click', () => {
+            initAudio();
+            for (let i = 0; i < 4; i++) setTimeout(() => launchRocket(), i * 220);
+        });
+
+        document.getElementById('zodiac-back-home').addEventListener('click', () => navigateTo('home'));
+        document.getElementById('pred-back-zodiac').addEventListener('click', () => navigateTo('zodiac'));
+        document.getElementById('pred-another-btn').addEventListener('click', () => navigateTo('zodiac'));
+        document.getElementById('pred-home-btn').addEventListener('click', () => navigateTo('home'));
+
+        document.getElementById('share-blessing-btn').addEventListener('click', () => {
+            if (!activeZodiac) return;
+            const shareText = `✨ 2027 සුබ නව වසරක් වේවා! (Wishing by ${senderDisplayEn}) ✨\n\n${activeZodiac.full} සුබ ආශිර්වාදය:\n“${activeZodiac.motto}”\n\nඔබේ 2027 ලග්න පලාපලත් මෙතැනින් නරඹන්න:\n${window.location.href}`;
+            copyText(shareText, 'කොපි විය!');
+        });
+
+        /* =====================================================================
+           6.5 PUBLIC "SHARE WITH FRIENDS" MODAL (?from= & optional ?name=)
+        ===================================================================== */
+        const shareModal = document.getElementById('share-modal');
+        function openShareModal() {
+            shareModal.classList.remove('hidden');
+            shareModal.classList.add('flex');
+        }
+        function closeShareModal() {
+            shareModal.classList.add('hidden');
+            shareModal.classList.remove('flex');
+        }
+
+        document.querySelectorAll('.open-share-modal-btn').forEach(btn => {
+            btn.addEventListener('click', openShareModal);
+        });
+        document.getElementById('close-share-btn').addEventListener('click', closeShareModal);
+
+        document.getElementById('share-generate-btn').addEventListener('click', () => {
+            const senderVal = document.getElementById('share-sender-input').value.trim();
+            const friendVal = document.getElementById('share-friend-input').value.trim();
+            if (!senderVal) {
+                showToast('කරුණාකර ඔබේ නම ඇතුළත් කරන්න.');
+                return;
+            }
+            const cleanUrl = new URL(window.location.href);
+            cleanUrl.search = '';
+            cleanUrl.hash = '';
+            const sp = new URLSearchParams();
+            sp.set('from', senderVal);
+            if (friendVal) sp.set('name', friendVal);
+            document.getElementById('share-link-output').value = `${cleanUrl.toString()}?${sp.toString()}`;
+            document.getElementById('share-output-box').classList.remove('hidden');
+            showToast('ලින්ක් එක සාර්ථකව සැකසුණි!');
+        });
+
+        document.getElementById('share-copy-btn').addEventListener('click', () => {
+            const val = document.getElementById('share-link-output').value;
+            if (val) copyText(val, 'කොපි විය!');
+        });
+
+        document.getElementById('share-whatsapp-btn').addEventListener('click', () => {
+            const senderVal = document.getElementById('share-sender-input').value.trim() || senderDisplaySi;
+            const friendVal = document.getElementById('share-friend-input').value.trim();
+            const link = document.getElementById('share-link-output').value;
+            if (!link) return;
+            const greetingLine = friendVal ? `ආදරණීය ${friendVal} වෙත,` : 'ආදරණීය යහළුවා වෙත,';
+            const invite = `${greetingLine}\n\nඋදා වූ 2027 නව වසර ඔබට සතුට, සාමය සහ සෞභාග්‍යය පිරි සුබ නව වසරක් වේවා! 🎆\n\nමම ඔබ වෙනුවෙන්ම සැකසූ සුබ පැතුම සහ ඔබේ 2027 ලග්න පලාපල මෙතැනින් නරඹන්න:\n${link}\n\n— Wishing by ${senderVal}`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(invite)}`, '_blank');
+        });
+
+        /* =====================================================================
+           7. HIDDEN ADMIN LINK GENERATOR PANEL
+        ===================================================================== */
+        const adminModal = document.getElementById('admin-modal');
+        function openAdmin() {
+            adminModal.classList.remove('hidden');
+            adminModal.classList.add('flex');
+        }
+        function closeAdmin() {
+            adminModal.classList.add('hidden');
+            adminModal.classList.remove('flex');
+        }
+
+        if (isAdminFlag) setTimeout(openAdmin, 350);
+        document.getElementById('secret-admin-btn').addEventListener('click', openAdmin);
+        document.getElementById('close-admin-btn').addEventListener('click', closeAdmin);
+
+        // 5 quick taps on the 2027 logo
+        let taps = 0;
+        let tapReset = null;
+        document.getElementById('logo-2027').addEventListener('click', () => {
+            taps++;
+            clearTimeout(tapReset);
+            if (taps >= 5) {
+                taps = 0;
+                openAdmin();
+            } else {
+                tapReset = setTimeout(() => { taps = 0; }, 1200);
+            }
+        });
+
+        document.getElementById('generate-link-btn').addEventListener('click', () => {
+            const senderVal = document.getElementById('admin-sender-input').value.trim();
+            const nameVal = document.getElementById('admin-name-input').value.trim();
+            const msgVal = document.getElementById('admin-msg-input').value.trim();
+            if (!nameVal) {
+                showToast('කරුණාකර මිතුරාගේ නම ඇතුළත් කරන්න.');
+                return;
+            }
+            const cleanUrl = new URL(window.location.href);
+            cleanUrl.search = '';
+            cleanUrl.hash = '';
+            const sp = new URLSearchParams();
+            if (senderVal) sp.set('from', senderVal);
+            sp.set('name', nameVal);
+            if (msgVal) sp.set('msg', msgVal);
+            document.getElementById('admin-link-output').value = `${cleanUrl.toString()}?${sp.toString()}`;
+            document.getElementById('admin-output-box').classList.remove('hidden');
+            showToast('සුබ පැතුම් සබැඳිය සාර්ථකව සැකසුණි!');
+        });
+
+        document.getElementById('admin-copy-btn').addEventListener('click', () => {
+            const val = document.getElementById('admin-link-output').value;
+            if (val) copyText(val, 'කොපි විය!');
+        });
+
+        document.getElementById('admin-whatsapp-btn').addEventListener('click', () => {
+            const senderVal = document.getElementById('admin-sender-input').value.trim() || senderDisplayEn;
+            const nameVal = document.getElementById('admin-name-input').value.trim() || 'හිතවත';
+            const link = document.getElementById('admin-link-output').value;
+            if (!link) return;
+            const invite = `ආදරණීය ${nameVal} වෙත,\n\nඋදා වූ 2027 නව වසර වෙනුවෙන් ඔබටම පුද්ගලීකරණය කර සැකසූ විශේෂ සුබ පැතුම සහ ඔබේ ලග්න පලාපල මෙතැනින් විවෘත කර බලන්න.\n\n— Wishing by ${senderVal}\n${link}`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(invite)}`, '_blank');
+        });
+
+        document.getElementById('admin-preview-btn').addEventListener('click', () => {
+            const link = document.getElementById('admin-link-output').value;
+            if (link) window.open(link, '_blank');
+        });
+
+        /* =====================================================================
+           8. HELPERS (Safe Clipboard Copy + Toast)
+        ===================================================================== */
+        function copyText(text, successMsg) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (e) {
+                showToast('පිටපත් කළ නොහැකි විය.');
+            }
+            document.body.removeChild(ta);
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+        }
+    </script>
+</body>
+</html>
